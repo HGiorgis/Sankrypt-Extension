@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sankrypt - Password Manager</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="main-header">
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo">🔒</div>
+          <h1>Sankrypt</h1>
+        </div>
+        <div class="header-actions">
+          <div class="user-info">
+            <span id="userEmail" class="user-email">Not logged in</span>
+            <button id="optionsLogout" class="logout-btn">Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-section="vault">
+          <span class="tab-icon">🗂️</span>
+          <span class="tab-label">My Vault</span>
+        </button>
+        <button class="tab-btn" data-section="add-credential">
+          <span class="tab-icon">➕</span>
+          <span class="tab-label">Add Credential</span>
+        </button>
+        <button class="tab-btn" data-section="settings">
+          <span class="tab-icon">⚙️</span>
+          <span class="tab-label">Settings</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Vault Section -->
+      <section id="vault-section" class="content-section active">
+        <div class="section-header">
+          <div class="header-text">
+            <h2>My Vault</h2>
+            <p>Manage your saved credentials securely</p>
+          </div>
+          <div class="header-actions">
+            <button id="refreshVault" class="btn secondary icon-btn">
+              <span class="btn-icon">🔄</span>
+              Refresh
+            </button>
+            <button id="addNewCredential" class="btn primary">
+              <span class="btn-icon">➕</span>
+              Add New
+            </button>
+          </div>
+        </div>
+
+        <div class="vault-content">
+          <div class="credentials-grid" id="credentialsGrid">
+            <!-- Credentials will be loaded here -->
+          </div>
+          
+          <div class="empty-state" id="vaultEmptyState">
+            <div class="empty-icon">🔐</div>
+            <h3>Your vault is empty</h3>
+            <p>Start by adding your first credential</p>
+            <button id="addFirstCredential" class="btn primary">Add First Credential</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Credential Section -->
+      <section id="add-credential-section" class="content-section">
+        <div class="section-header centered">
+          <div class="header-text">
+            <h2>Add New Credential</h2>
+            <p>Save a new login to your secure vault</p>
+          </div>
+        </div>
+
+        <div class="form-container">
+          <div class="form-card">
+            <div class="form-section">
+              <h3>Credential Details</h3>
+              
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="credentialTitle">Title (Optional)</label>
+                  <input type="text" id="credentialTitle" placeholder="e.g., Work Email, GitHub Account" class="modern-input">
+                </div>
+
+                <div class="form-group">
+                  <label for="credentialUrl">Website URL *</label>
+                  <input type="url" id="credentialUrl" placeholder="https://example.com" class="modern-input" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="credentialUsername">Username/Email *</label>
+                  <input type="text" id="credentialUsername" placeholder="username or email" class="modern-input" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="credentialPassword">Password *</label>
+                  <div class="password-input-group">
+                    <input type="password" id="credentialPassword" placeholder="Enter password" class="modern-input" required>
+                    <button type="button" id="togglePassword" class="password-toggle">👁️</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="credentialCategory">Category</label>
+                  <select id="credentialCategory" class="modern-input">
+                    <option value="email">📧 Email</option>
+                    <option value="developer">💻 Developer</option>
+                    <option value="social">👥 Social Media</option>
+                    <option value="finance">💰 Finance</option>
+                    <option value="shopping">🛒 Shopping</option>
+                    <option value="other">📁 Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="credentialNotes">Notes (Optional)</label>
+                  <textarea id="credentialNotes" placeholder="Additional notes..." class="modern-input textarea" rows="3"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="cancelAdd" class="btn secondary">Cancel</button>
+              <button type="button" id="saveCredential" class="btn primary">Save Credential</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="settings-section" class="content-section">
+        <div class="section-header centered">
+          <div class="header-text">
+            <h2>Settings</h2>
+            <p>Configure your extension preferences</p>
+          </div>
+        </div>
+
+        <div class="settings-container">
+          <div class="settings-grid">
+            <!-- Backend Settings -->
+            <div class="settings-card">
+              <div class="card-header">
+                <div class="card-icon">🌐</div>
+                <h3>Backend Configuration</h3>
+              </div>
+              <div class="form-group">
+                <label for="apiUrl">API Server URL</label>
+                <input type="url" id="apiUrl" placeholder="http://localhost:8000/api" class="modern-input">
+                <div class="input-help">URL of your Sankrypt backend API</div>
+              </div>
+            </div>
+
+            <!-- Auto-fill Settings -->
+            <div class="settings-card">
+              <div class="card-header">
+                <div class="card-icon">🎯</div>
+                <h3>Auto-fill Behavior</h3>
+              </div>
+              <div class="toggle-list">
+                <div class="toggle-item">
+                  <div class="toggle-info">
+                    <span class="toggle-label">Detect Login Forms</span>
+                    <span class="toggle-description">Automatically find and highlight login forms</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="autoDetectForms" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-item">
+                  <div class="toggle-info">
+                    <span class="toggle-label">Show Auto-fill Button</span>
+                    <span class="toggle-description">Display fill button on login forms</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="showAutoFillButton" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-item">
+                  <div class="toggle-info">
+                    <span class="toggle-label">Keyboard Shortcuts</span>
+                    <span class="toggle-description">Enable Ctrl+Shift+L to open credential selector</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="keyboardShortcuts" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="settings-card">
+              <div class="card-header">
+                <div class="card-icon">🔒</div>
+                <h3>Security</h3>
+              </div>
+              <div class="form-group">
+                <label for="autoLock">Auto-lock Timer</label>
+                <div class="input-with-unit">
+                  <input type="number" id="autoLock" value="30" min="1" max="480" class="modern-input">
+                  <span class="input-unit">minutes</span>
+                </div>
+                <div class="input-help">Automatically lock vault after period of inactivity</div>
+              </div>
+            </div>
+
+            <!-- Data Management -->
+            <div class="settings-card">
+              <div class="card-header">
+                <div class="card-icon">💾</div>
+                <h3>Data Management</h3>
+              </div>
+              
+              <div class="action-grid">
+                <button id="syncNow" class="action-btn primary">
+                  <span class="btn-icon">🔄</span>
+                  <span>Sync Vault Now</span>
+                </button>
+                <button id="clearData" class="action-btn danger">
+                  <span class="btn-icon">🗑️</span>
+                  <span>Clear All Data</span>
+                </button>
+              </div>
+
+              <div id="syncStatus" class="status-message hidden"></div>
+
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">Credentials Stored:</span>
+                  <span id="credentialCount" class="info-value">0</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Last Sync:</span>
+                  <span id="lastSync" class="info-value">Never</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-actions">
+            <button id="resetBtn" class="btn secondary">Reset to Defaults</button>
+            <button id="saveSettings" class="btn primary">Save Settings</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "sankrypt-extension",
+  "version": "1.0.0",
+  "description": "Firefox extension for Sankrypt password manager",
+  "scripts": {
+    "build": "xcopy manifest.json dist\\ /Y && xcopy background dist\\background\\ /E /Y && xcopy content dist\\content\\ /E /Y && xcopy popup dist\\popup\\ /E /Y && xcopy options dist\\options\\ /E /Y && xcopy assets dist\\assets\\ /E /Y && xcopy libs dist\\libs\\ /E /Y",
+    "pack": "npm run build && powershell -Command \"Compress-Archive -Path dist\\* -DestinationPath sankrypt-extension.zip -Force\"",
+    "clean": "if exist dist rmdir /s /q dist && if exist sankrypt-extension.zip del sankrypt-extension.zip",
+    "dev": "npm run build && echo Extension built in dist folder"
+  },
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

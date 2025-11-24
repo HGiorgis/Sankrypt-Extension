@@ -1,0 +1,49 @@
+{
+  "manifest_version": 2,
+  "name": "Sankrypt Password Manager",
+  "version": "1.0.0",
+  "description": "Secure password manager with auto-fill capabilities",
+
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
+    "http://localhost:8000/*"
+  ],
+
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Sankrypt Password Manager"
+  },
+
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+
+  "background": {
+    "scripts": [
+      "libs/crypto-js/crypto-js.js",
+      "background/background.js"
+    ]
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_end"
+    }
+  ],
+
+  "web_accessible_resources": [
+    "libs/crypto-js/*",
+    "popup/*"
+  ],
+
+  "icons": {
+    "48": "assets/icons/icon-48.png",
+    "96": "assets/icons/icon-96.png"
+  }
+}

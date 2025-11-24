@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-app">
+    <div id="notificationContainer" class="notification-container"></div>
+    <!-- Loading View -->
+    <div id="loadingView" class="view hidden">
+      <div class="loading-container">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Unlocking Vault...</p>
+      </div>
+    </div>
+
+    <!-- Login View -->
+    <div id="loginView" class="view">
+      <div class="auth-header">
+        <div class="logo-container">
+          <div class="logo">🔒</div>
+          <div class="logo-glow"></div>
+        </div>
+        <h1 class="app-title">Sankrypt</h1>
+        <p class="app-subtitle">Your Secure Vault</p>
+      </div>
+      
+      <div class="auth-form">
+        <div class="input-group">
+          <div class="input-icon">✉️</div>
+          <input type="email" id="email" placeholder="Enter your email" autocomplete="email" class="modern-input">
+        </div>
+        
+        <div class="input-group">
+          <div class="input-icon">🔑</div>
+          <input type="password" id="masterKey" placeholder="Master key" autocomplete="current-password" class="modern-input">
+        </div>
+        
+        <button id="loginBtn" class="auth-button">
+          <span class="button-text">Unlock Vault</span>
+          <span class="button-arrow">→</span>
+        </button>
+
+        <!-- Sign Up Link -->
+        <div class="signup-section">
+          <p class="signup-text">Don't have an account?</p>
+          <a href="http://localhost:3000/register" target="_blank" class="signup-link">
+            <span class="signup-icon">✨</span>
+            Create New Account
+          </a>
+        </div>
+      </div>
+      
+      <div class="auth-footer">
+        <div class="security-badge">
+          <span class="badge-icon">🛡️</span>
+          <span>End-to-end encrypted</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vault View -->
+    <div id="vaultView" class="view hidden">
+      <div class="vault-header">
+        <div class="header-main">
+          <div class="vault-logo">🔓</div>
+          <div class="header-info">
+            <h1 class="vault-title">Your Vault</h1>
+            <p id="status" class="vault-status">Ready to use</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="quick-actions">
+        <button id="syncBtn" class="action-btn sync">
+          <span class="action-icon">🔄</span>
+          <span class="action-text">Sync</span>
+        </button>
+        <button id="addBtn" class="action-btn add">
+          <span class="action-icon">➕</span>
+          <span class="action-text">Add</span>
+        </button>
+      </div>
+      
+      <div class="credentials-section">
+        <div class="section-header">
+          <h3 class="section-title">Saved Logins</h3>
+          <span id="credentialCount" class="count-badge">0</span>
+        </div>
+        
+        <div id="credentialsList" class="credentials-list">
+          <!-- Credentials will be loaded here -->
+        </div>
+        
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon">🔐</div>
+          <p class="empty-text">No credentials yet</p>
+          <p class="empty-subtext">Add your first login to get started</p>
+        </div>
+      </div>
+      
+      <div class="vault-footer">
+        <button id="logoutBtn" class="logout-btn">
+          <span class="logout-icon">🚪</span>
+          <span>Lock Vault</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../libs/crypto-js/crypto-js.js"></script>
+  <script src="utils.js"></script>
+  <script src="masterkey-prompt.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

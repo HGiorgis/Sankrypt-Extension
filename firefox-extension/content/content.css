@@ -1,0 +1,484 @@
+/* Sankrypt Auto-fill Styles */
+@keyframes sankryptSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sankryptSlideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Notification Styles */
+#sankrypt-auto-fill-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  z-index: 10000;
+  min-width: 300px;
+  max-width: 400px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  border: 1px solid #e1e5e9;
+  animation: sankryptSlideIn 0.3s ease-out;
+}
+
+.sankrypt-notification-content {
+  padding: 0;
+}
+
+.sankrypt-notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+.sankrypt-logo {
+  font-size: 18px;
+}
+
+.sankrypt-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.sankrypt-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sankrypt-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sankrypt-notification-body {
+  padding: 20px;
+}
+
+.sankrypt-notification-body p {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 14px;
+}
+
+.sankrypt-fill-btn {
+  width: 100%;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+}
+
+.sankrypt-fill-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.sankrypt-shortcut {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+.sankrypt-shortcut kbd {
+  background: #f8f9fa;
+  border: 1px solid #e1e5e9;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: monospace;
+}
+
+/* Popup Styles */
+.sankrypt-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+}
+
+.sankrypt-popup-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  z-index: 10000;
+  min-width: 350px;
+  max-width: 400px;
+  max-height: 500px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.sankrypt-popup-header {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+.sankrypt-popup-header .sankrypt-logo {
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+.sankrypt-popup-header .sankrypt-title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.sankrypt-popup-body {
+  padding: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.sankrypt-credentials-list {
+  margin-bottom: 15px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.sankrypt-credential-item {
+  padding: 12px;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sankrypt-credential-item:hover {
+  background: #f8f9fa;
+  border-color: #667eea;
+  transform: translateY(-1px);
+}
+
+.sankrypt-credential-username {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.sankrypt-credential-url {
+  font-size: 12px;
+  color: #666;
+}
+
+.sankrypt-cancel-btn {
+  width: 100%;
+  padding: 10px 16px;
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+.sankrypt-cancel-btn:hover {
+  background: #e9ecef;
+}
+
+/* Manual Selection Styles */
+.sankrypt-manual-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  z-index: 10002;
+  min-width: 400px;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.sankrypt-manual-popup h3 {
+  margin: 0 0 15px 0;
+  color: #333;
+}
+
+.sankrypt-manual-popup p {
+  margin: 0 0 15px 0;
+  color: #666;
+}
+
+.sankrypt-form-group {
+  margin-bottom: 15px;
+}
+
+.sankrypt-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.sankrypt-form-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.sankrypt-button-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.sankrypt-primary-btn {
+  flex: 1;
+  padding: 10px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sankrypt-secondary-btn {
+  flex: 1;
+  padding: 10px;
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sankrypt-debug-info {
+  margin-top: 15px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* Notification Toast */
+.sankrypt-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10001;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.sankrypt-toast-success {
+  background: #10b981;
+}
+
+.sankrypt-toast-warning {
+  background: #f59e0b;
+}
+
+.sankrypt-toast-info {
+  background: #3b82f6;
+}
+
+.sankrypt-toast-error {
+  background: #ef4444;
+}
+
+/* Master Key Prompt Styles */
+.sankrypt-masterkey-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.sankrypt-masterkey-prompt {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 400px;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.sankrypt-masterkey-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.sankrypt-masterkey-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.sankrypt-masterkey-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.sankrypt-masterkey-close:hover {
+  background: #f3f4f6;
+}
+
+.sankrypt-masterkey-form {
+  padding: 20px;
+}
+
+.sankrypt-masterkey-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.sankrypt-masterkey-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.sankrypt-masterkey-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.sankrypt-masterkey-error {
+  display: none;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.sankrypt-security-notice {
+  background: #dbeafe;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.sankrypt-security-notice h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.sankrypt-security-notice ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+  color: #1e40af;
+  line-height: 1.4;
+}
+
+.sankrypt-masterkey-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.sankrypt-masterkey-cancel,
+.sankrypt-masterkey-submit {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sankrypt-masterkey-cancel {
+  border: 1px solid #d1d5db;
+  background: white;
+  color: #374151;
+}
+
+.sankrypt-masterkey-submit {
+  background: #3b82f6;
+  color: white;
+  border: none;
+}
+
+.sankrypt-masterkey-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
